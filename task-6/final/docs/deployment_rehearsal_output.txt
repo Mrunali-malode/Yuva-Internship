@@ -1,0 +1,67 @@
+##### 1. STAGING deploy v1.0.0 (port 8081)
+Smoke test against http://127.0.0.1:8081
+  [PASS] liveness /health 
+  [PASS] readiness /ready (DB reachable) -> {'env': 'staging', 'status': 'ready', 'version': 'v1.0.0'}
+  [PASS] running expected version (got v1.0.0)
+  [PASS] home page served 
+  [PASS] security headers present 
+  [PASS] create expense 
+  [PASS] read expense 
+  [PASS] delete expense (cleanup) 
+  [PASS] invalid input rejected with 400 
+  [PASS] summary endpoint 
+RESULT: ALL CHECKS PASSED
+exit=0
+
+##### 2. Staging load/soak: 200 requests, then metrics
+{"errors_4xx": 2, "errors_5xx": 0, "requests": 208, "slow": 0, "uptime_seconds": 1, "version": "v1.0.0"}
+
+##### 3. PRODUCTION deploy v1.0.0 (port 8082)
+Smoke test against http://127.0.0.1:8082
+  [PASS] liveness /health 
+  [PASS] readiness /ready (DB reachable) -> {'env': 'production', 'status': 'ready', 'version': 'v1.0.0'}
+  [PASS] running expected version (got v1.0.0)
+  [PASS] home page served 
+  [PASS] security headers present 
+  [PASS] create expense 
+  [PASS] read expense 
+  [PASS] delete expense (cleanup) 
+  [PASS] invalid input rejected with 400 
+  [PASS] summary endpoint 
+RESULT: ALL CHECKS PASSED
+exit=0
+
+##### 4. Bad release v1.1.0: DB path unwritable -> app can't serve
+Smoke test against http://127.0.0.1:8082
+  [FAIL] liveness /health (unreachable: <urlopen error [Errno 111] Connection refused>)
+RESULT: FAILED (server unreachable)
+exit=1
+--- crash reason from logs:
+  File "<frozen os>", line 225, in makedirs
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/nope'
+
+##### 5. ROLLBACK to v1.0.0
+Smoke test against http://127.0.0.1:8082
+  [PASS] liveness /health 
+  [PASS] readiness /ready (DB reachable) -> {'env': 'production', 'status': 'ready', 'version': 'v1.0.0'}
+  [PASS] running expected version (got v1.0.0)
+  [PASS] home page served 
+  [PASS] security headers present 
+  [PASS] create expense 
+  [PASS] read expense 
+  [PASS] delete expense (cleanup) 
+  [PASS] invalid input rejected with 400 
+  [PASS] summary endpoint 
+RESULT: ALL CHECKS PASSED
+exit=0
+
+##### 6. Log reading: last lines of staging app.log
+2026-11-28 09:48:12,146 INFO [app] GET /api/summary 200 0.3ms rid=a7bb44a2b4bd ip=127.0.0.1
+2026-11-28 09:48:12,147 INFO [app] GET / 200 0.1ms rid=4ba98427ea99 ip=127.0.0.1
+2026-11-28 09:48:12,148 INFO [app] GET /api/expenses/9999 404 0.4ms rid=625cb2af641e ip=127.0.0.1
+2026-11-28 09:48:12,149 INFO [app] GET /metrics 200 0.1ms rid=a87992eeb14e ip=127.0.0.1
+--- error/warn count:
+0
+--- 4xx lines:
+2026-11-28 09:48:11,844 INFO [app] POST /api/expenses 400 0.1ms rid=8f7169dd9a42 ip=127.0.0.1
+2026-11-28 09:48:12,148 INFO [app] GET /api/expenses/9999 404 0.4ms rid=625cb2af641e ip=127.0.0.1

@@ -1,0 +1,142 @@
+Expense Tracker test run: 2026-11-28 09:57
+
+test_create_and_get (test_api.ApiTests.test_create_and_get) ... ok
+test_delete (test_api.ApiTests.test_delete) ... ok
+test_empty_summary (test_api.ApiTests.test_empty_summary) ... ok
+test_filter_by_category_and_date (test_api.ApiTests.test_filter_by_category_and_date) ... ok
+test_homepage_loads (test_api.ApiTests.test_homepage_loads) ... ok
+test_json_array_body (test_api.ApiTests.test_json_array_body) ... ok
+test_non_json_body (test_api.ApiTests.test_non_json_body) ... ok
+test_not_found (test_api.ApiTests.test_not_found) ... ok
+test_sql_injection_is_inert (test_api.ApiTests.test_sql_injection_is_inert) ... ok
+test_summary (test_api.ApiTests.test_summary) ... ok
+test_title_is_trimmed_and_amount_rounded (test_api.ApiTests.test_title_is_trimmed_and_amount_rounded) ... ok
+test_update (test_api.ApiTests.test_update) ... ok
+test_validation_errors (test_api.ApiTests.test_validation_errors) ... ok
+test_budget_without_spending_and_unbudgeted_categories (test_capstone.BudgetTests.test_budget_without_spending_and_unbudgeted_categories) ... ok
+test_default_month_is_current (test_capstone.BudgetTests.test_default_month_is_current) ... ok
+test_exactly_at_limit_is_warning_not_over (test_capstone.BudgetTests.test_exactly_at_limit_is_warning_not_over) ... ok
+test_invalid_month_rejected (test_capstone.BudgetTests.test_invalid_month_rejected) ... ok
+test_month_boundaries_and_other_months_excluded (test_capstone.BudgetTests.test_month_boundaries_and_other_months_excluded) ... ok
+test_rejects_bad_limits_and_categories (test_capstone.BudgetTests.test_rejects_bad_limits_and_categories) ... ok
+test_set_list_replace_delete (test_capstone.BudgetTests.test_set_list_replace_delete) ... ok
+test_state_thresholds (test_capstone.BudgetTests.test_state_thresholds) ... ok
+test_status_tracks_edits_and_deletes (test_capstone.BudgetTests.test_status_tracks_edits_and_deletes) ... ok
+test_empty_export_is_just_header (test_capstone.ExportTests.test_empty_export_is_just_header) ... ok
+test_filters_apply_and_match_list_endpoint (test_capstone.ExportTests.test_filters_apply_and_match_list_endpoint) ... ok
+test_formula_injection_neutralised (test_capstone.ExportTests.test_formula_injection_neutralised) ... ok
+test_headers_and_content (test_capstone.ExportTests.test_headers_and_content) ... ok
+test_helpers (test_capstone.HelperTests.test_helpers) ... ok
+test_export_crosses_chunk_boundary_without_losing_rows (test_capstone.LargeExportTests.test_export_crosses_chunk_boundary_without_losing_rows) ... ok
+test_existing_v1_database_upgrades_in_place (test_capstone.MigrationTests.test_existing_v1_database_upgrades_in_place) ... ok
+test_blank_query_ignored (test_capstone.SearchTests.test_blank_query_ignored) ... ok
+test_case_insensitive_substring (test_capstone.SearchTests.test_case_insensitive_substring) ... ok
+test_combines_with_other_filters_and_limits_length (test_capstone.SearchTests.test_combines_with_other_filters_and_limits_length) ... ok
+test_sql_injection_attempt_is_harmless (test_capstone.SearchTests.test_sql_injection_attempt_is_harmless) ... ok
+test_wildcards_are_literal (test_capstone.SearchTests.test_wildcards_are_literal) ... ok
+test_js_never_uses_innerhtml (test_capstone.UiWiringTests.test_js_never_uses_innerhtml) ... ok
+test_page_has_new_controls (test_capstone.UiWiringTests.test_page_has_new_controls) ... ok
+test_alternative_iso_date_forms_rejected (test_edge_cases.EdgeCaseTests.test_alternative_iso_date_forms_rejected)
+ISO week dates like 2026-W03-1 are not YYYY-MM-DD and must be rejected ... ok
+test_corrupted_database_file_fails_loudly (test_edge_cases.EdgeCaseTests.test_corrupted_database_file_fails_loudly)
+Starting the app on a corrupted DB file raises a clear sqlite error ... ok
+test_delete_twice (test_edge_cases.EdgeCaseTests.test_delete_twice)
+Deleting the same expense twice gives 204 then 404 ... ok
+test_duplicates_allowed (test_edge_cases.EdgeCaseTests.test_duplicates_allowed)
+Two identical expenses are both stored (real life: two coffees) ... ok
+test_html_and_sql_in_title_stored_literally (test_edge_cases.EdgeCaseTests.test_html_and_sql_in_title_stored_literally)
+<script> and SQL fragments in the title are stored as plain text ... ok
+test_invalid_filter_dates_rejected (test_edge_cases.EdgeCaseTests.test_invalid_filter_dates_rejected)
+Garbage in ?start= or ?end= gives 400 instead of silently returning nothing ... ok
+test_large_dataset_listing (test_edge_cases.EdgeCaseTests.test_large_dataset_listing)
+500 records can be created and listed in order (newest date first) ... ok
+test_leap_day_dates (test_edge_cases.EdgeCaseTests.test_leap_day_dates)
+29 Feb is valid in a leap year (2024) and invalid otherwise (2026) ... ok
+test_malformed_json_body (test_edge_cases.EdgeCaseTests.test_malformed_json_body)
+Broken JSON gives 400, not 500 ... ok
+test_nan_and_infinity_in_raw_json (test_edge_cases.EdgeCaseTests.test_nan_and_infinity_in_raw_json)
+Raw JSON containing NaN / Infinity is rejected ... ok
+test_non_numeric_and_negative_ids (test_edge_cases.EdgeCaseTests.test_non_numeric_and_negative_ids)
+/api/expenses/abc and /api/expenses/-1 return a JSON 404 ... ok
+test_pagination_bad_values (test_edge_cases.EdgeCaseTests.test_pagination_bad_values)
+limit=0, limit=1001, limit=abc, offset=-1 all give 400 ... ok
+test_pagination_limit_and_offset (test_edge_cases.EdgeCaseTests.test_pagination_limit_and_offset)
+?limit and ?offset page through results ... ok
+test_smallest_valid_amount (test_edge_cases.EdgeCaseTests.test_smallest_valid_amount)
+Amount 0.01 is the smallest accepted value ... ok
+test_start_after_end_returns_empty (test_edge_cases.EdgeCaseTests.test_start_after_end_returns_empty)
+Filter with start later than end returns an empty list ... ok
+test_summary_rounding_stays_exact (test_edge_cases.EdgeCaseTests.test_summary_rounding_stays_exact)
+Summing 0.1 ten times gives 1.0, not 0.9999999 ... ok
+test_tiny_amount_that_rounds_to_zero (test_edge_cases.EdgeCaseTests.test_tiny_amount_that_rounds_to_zero)
+Amount 0.001 (rounds to 0.00) must give a 400, never a server error ... ok
+test_unicode_and_emoji_title (test_edge_cases.EdgeCaseTests.test_unicode_and_emoji_title)
+Unicode, emoji and RTL text round-trip unchanged ... ok
+test_unwritable_database_path_fails_loudly (test_edge_cases.EdgeCaseTests.test_unwritable_database_path_fails_loudly)
+A DB path inside a missing read-only location raises instead of hanging ... ok
+test_update_with_invalid_data_keeps_original (test_edge_cases.EdgeCaseTests.test_update_with_invalid_data_keeps_original)
+A rejected PUT leaves the stored record unchanged ... ok
+test_wrong_method_gives_json_405 (test_edge_cases.EdgeCaseTests.test_wrong_method_gives_json_405)
+PATCH on the collection returns a JSON 405 ... ok
+test_database_path_from_env (test_production.ProductionTests.test_database_path_from_env) ... ok
+test_health_is_cheap_and_ok (test_production.ProductionTests.test_health_is_cheap_and_ok) ... ok
+test_hsts_when_enabled (test_production.ProductionTests.test_hsts_when_enabled) ... ok
+test_log_file_is_written_and_rotating (test_production.ProductionTests.test_log_file_is_written_and_rotating) ... ok
+test_metrics_count_requests_and_errors (test_production.ProductionTests.test_metrics_count_requests_and_errors) ... ok
+test_oversized_body_rejected (test_production.ProductionTests.test_oversized_body_rejected) ... ok
+test_proxy_headers_trusted_only_when_enabled (test_production.ProductionTests.test_proxy_headers_trusted_only_when_enabled) ... ok
+test_ready_503_when_db_unavailable (test_production.ProductionTests.test_ready_503_when_db_unavailable) ... ok
+test_ready_reports_env_and_version (test_production.ProductionTests.test_ready_reports_env_and_version) ... ok
+test_request_id_generated_and_echoed (test_production.ProductionTests.test_request_id_generated_and_echoed) ... ok
+test_requests_are_logged_but_health_is_not (test_production.ProductionTests.test_requests_are_logged_but_health_is_not) ... ok
+test_security_headers (test_production.ProductionTests.test_security_headers) ... ok
+test_slow_requests_flagged (test_production.ProductionTests.test_slow_requests_flagged) ... ok
+test_unhandled_exception_returns_json_500_without_traceback (test_production.ProductionTests.test_unhandled_exception_returns_json_500_without_traceback) ... ok
+test_wal_mode_enabled (test_production.ProductionTests.test_wal_mode_enabled) ... ok
+test_concurrent_writes (test_system.SystemTests.test_concurrent_writes)
+25 simultaneous POSTs all succeed and none are lost ... ok
+test_data_persists_across_restart (test_system.SystemTests.test_data_persists_across_restart)
+Data written before an app restart is still there afterwards ... ok
+test_error_responses_over_real_http (test_system.SystemTests.test_error_responses_over_real_http)
+Bad input, unknown id and wrong method return the documented JSON errors ... ok
+test_full_user_journey (test_system.SystemTests.test_full_user_journey)
+Open site, add 3 expenses, filter, check summary, edit one, delete one ... ok
+test_amounts_rounding_to_a_cent_accepted (test_unit_helpers.AmountRoundingUnitTests.test_amounts_rounding_to_a_cent_accepted)
+0.01 and 0.0149 are accepted and stored as 0.01 ... ok
+test_amounts_that_round_to_zero_rejected (test_unit_helpers.AmountRoundingUnitTests.test_amounts_that_round_to_zero_rejected)
+0.001 and 0.004 round to 0.00 and are rejected with an amount error ... ok
+test_is_iso_date_accepts_real_dates (test_unit_helpers.DateHelperUnitTests.test_is_iso_date_accepts_real_dates)
+is_iso_date accepts normal and leap-day dates ... ok
+test_is_iso_date_rejects_other_shapes (test_unit_helpers.DateHelperUnitTests.test_is_iso_date_rejects_other_shapes)
+is_iso_date rejects week dates, compact dates, whitespace, wrong types ... ok
+test_all_errors_reported_at_once (test_unit_validators.ValidatorUnitTests.test_all_errors_reported_at_once)
+Several invalid fields produce several errors in one response ... ok
+test_amount_is_rounded_to_2dp (test_unit_validators.ValidatorUnitTests.test_amount_is_rounded_to_2dp)
+Amount is rounded to 2 decimal places ... ok
+test_amount_must_be_positive_number (test_unit_validators.ValidatorUnitTests.test_amount_must_be_positive_number)
+Zero, negative, string, bool, None, NaN and infinity amounts are rejected ... ok
+test_amount_upper_boundary (test_unit_validators.ValidatorUnitTests.test_amount_upper_boundary)
+Amount equal to the maximum is valid, above it is rejected ... ok
+test_category_whitelist_is_case_sensitive (test_unit_validators.ValidatorUnitTests.test_category_whitelist_is_case_sensitive)
+Every listed category is valid; unknown or wrong-case ones are rejected ... ok
+test_date_formats (test_unit_validators.ValidatorUnitTests.test_date_formats)
+Only real YYYY-MM-DD calendar dates are accepted ... ok
+test_extra_fields_are_ignored (test_unit_validators.ValidatorUnitTests.test_extra_fields_are_ignored)
+Unknown fields (e.g. id, is_admin) never reach the clean output ... ok
+test_integer_amount_accepted (test_unit_validators.ValidatorUnitTests.test_integer_amount_accepted)
+Integer amounts are accepted and stored as float ... ok
+test_missing_or_blank_title (test_unit_validators.ValidatorUnitTests.test_missing_or_blank_title)
+Missing, None, blank and non-string titles are rejected ... ok
+test_non_dict_bodies_rejected (test_unit_validators.ValidatorUnitTests.test_non_dict_bodies_rejected)
+None, lists and strings are rejected with a body error ... ok
+test_title_is_trimmed (test_unit_validators.ValidatorUnitTests.test_title_is_trimmed)
+Title whitespace is trimmed ... ok
+test_title_length_boundary (test_unit_validators.ValidatorUnitTests.test_title_length_boundary)
+Title of exactly 100 chars is valid, 101 is rejected ... ok
+test_valid_input_returns_clean_data (test_unit_validators.ValidatorUnitTests.test_valid_input_returns_clean_data)
+Valid input returns cleaned data and no errors ... ok
+
+----------------------------------------------------------------------
+Ran 93 tests in 2.323s
+
+OK

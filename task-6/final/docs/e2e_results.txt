@@ -1,0 +1,15 @@
+  [PASS] page loads with empty state
+  [PASS] two expenses listed
+  [PASS] total card updated
+  [PASS] budget at 85% shows warning
+  [PASS] alert card counts 1
+  [PASS] overspend shows OVER
+  [PASS] edit mode entered
+  [PASS] edit saved, budget back to warning
+  [PASS] search narrows to 1 row
+  [PASS] XSS payload shown as plain text
+  [PASS] CSV downloaded with header + 4 rows
+  [PASS] delete (with confirm) removes row
+  [PASS] no JavaScript errors in console
+
+E2E: 13/13 passed

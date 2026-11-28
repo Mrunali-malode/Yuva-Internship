@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker Pro</title>
+  <style>
+    :root{--bg:#fff;--fg:#222;--card:#f3f4f6;--line:#ddd;--blue:#2563eb;--ok:#16a34a;--warn:#d97706;--over:#dc2626}
+    @media (prefers-color-scheme:dark){:root{--bg:#111827;--fg:#f3f4f6;--card:#1f2937;--line:#374151}}
+    body{font-family:system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;color:var(--fg);background:var(--bg)}
+    h1{margin-bottom:.25rem} h2{font-size:1.1rem;margin:1.5rem 0 .5rem}
+    .cards{display:flex;gap:1rem;margin:1rem 0;flex-wrap:wrap}
+    .card{flex:1;min-width:140px;background:var(--card);border-radius:8px;padding:1rem}
+    .card b{display:block;font-size:1.5rem}
+    form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:1rem 0}
+    input,select,button{padding:.5rem;font-size:1rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+    button{cursor:pointer} button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+    table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+    td.amt,th.amt{text-align:right} .err{color:var(--over);min-height:1.2em}
+    .bar{background:var(--blue);height:10px;border-radius:5px}
+    .track{background:var(--card);height:12px;border-radius:6px;overflow:hidden}
+    .fill{height:100%} .ok{background:var(--ok)} .warning{background:var(--warn)} .over{background:var(--over)}
+    .tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+    .budget{display:grid;grid-template-columns:105px 1fr 170px 90px 56px;gap:.5rem;align-items:center;margin:.35rem 0}
+    .budget input{width:100%;min-width:0;padding:.3rem}
+    .tag{font-weight:600} .tag.warning{color:var(--warn);background:none}.tag.over{color:var(--over);background:none}.tag.ok{color:var(--ok);background:none}
+    .editing{outline:2px solid var(--blue)} a.btn{padding:.5rem;border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none}
+    @media (max-width:600px){.budget{grid-template-columns:90px 1fr 90px 52px}.budget>:nth-child(3){grid-column:1/-1;order:5}}
+  </style>
+</head>
+<body>
+  <h1>Expense Tracker Pro</h1>
+  <div class="cards">
+    <div class="card">Total spent<b id="total">0</b></div>
+    <div class="card">Entries<b id="count">0</b></div>
+    <div class="card">Budgets alerting<b id="alerts">0</b></div>
+  </div>
+
+  <h2>Monthly budgets <input type="month" id="month" aria-label="Budget month"></h2>
+  <div id="budgets"></div>
+  <div class="err" id="budget-error" role="alert"></div>
+
+  <h2 id="form-title">Add expense</h2>
+  <form id="form">
+    <input id="title" placeholder="Title" required maxlength="100" aria-label="Title">
+    <input id="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required aria-label="Amount">
+    <select id="category" aria-label="Category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+    <input id="date" type="date" required aria-label="Date">
+    <button type="submit" id="submit" class="primary">Add expense</button>
+    <button type="button" id="cancel" hidden>Cancel edit</button>
+  </form>
+  <div class="err" id="error" role="alert"></div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search titles…" aria-label="Search titles" maxlength="100">
+    <select id="filter" aria-label="Filter by category"><option value="">All categories</option>
+      {% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+    <a class="btn" id="export" href="/api/export.csv" download>Export CSV</a>
+  </div>
+
+  <table>
+    <thead><tr><th>Date</th><th>Title</th><th>Category</th><th class="amt">Amount</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="empty" class="card" hidden>No expenses match. Add one above.</div>
+  <h2>Spending by category</h2>
+  <div id="breakdown"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app/__init__.py        21      0   100%
+app/db.py              14      0   100%
+app/routes.py          77      0   100%
+app/validators.py      38      0   100%
+-------------------------------------------------
+TOTAL                 150      0   100%

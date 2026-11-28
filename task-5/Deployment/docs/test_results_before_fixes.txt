@@ -1,0 +1,90 @@
+..............
+======================================================================
+ERROR: test_tiny_amount_that_rounds_to_zero (test_edge_cases.EdgeCaseTests.test_tiny_amount_that_rounds_to_zero)
+Amount 0.001 (rounds to 0.00) must give a 400, never a server error
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/expense_tracker/tests/test_edge_cases.py", line 34, in test_tiny_amount_that_rounds_to_zero
+    self.assertEqual(self.add(amount=0.001).status_code, 400)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/expense_tracker/tests/test_edge_cases.py", line 18, in add
+    return self.client.post("/api/expenses", json={**VALID, **over})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/werkzeug/test.py", line 1171, in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/testing.py", line 235, in open
+    response = super().open(
+               ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/werkzeug/test.py", line 1120, in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/werkzeug/test.py", line 992, in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/werkzeug/test.py", line 1268, in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/expense_tracker/app/routes.py", line 40, in create_expense
+    cur = db.execute("INSERT INTO expenses (title, amount, category, date) VALUES (?,?,?,?)",
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: CHECK constraint failed: amount > 0
+
+======================================================================
+FAIL: test_alternative_iso_date_forms_rejected (test_edge_cases.EdgeCaseTests.test_alternative_iso_date_forms_rejected)
+ISO week dates like 2026-W03-1 are not YYYY-MM-DD and must be rejected
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/expense_tracker/tests/test_edge_cases.py", line 60, in test_alternative_iso_date_forms_rejected
+    self.assertEqual(self.add(date=d).status_code, 400, msg=repr(d))
+AssertionError: 201 != 400 : '2026-W03-1'
+
+======================================================================
+FAIL: test_invalid_filter_dates_rejected (test_edge_cases.EdgeCaseTests.test_invalid_filter_dates_rejected)
+Garbage in ?start= or ?end= gives 400 instead of silently returning nothing
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/expense_tracker/tests/test_edge_cases.py", line 65, in test_invalid_filter_dates_rejected
+    self.assertEqual(self.client.get("/api/expenses?" + q).status_code, 400, msg=q)
+AssertionError: 200 != 400 : start=garbage
+
+======================================================================
+FAIL: test_pagination_bad_values (test_edge_cases.EdgeCaseTests.test_pagination_bad_values)
+limit=0, limit=1001, limit=abc, offset=-1 all give 400
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/expense_tracker/tests/test_edge_cases.py", line 84, in test_pagination_bad_values
+    self.assertEqual(self.client.get("/api/expenses?" + q).status_code, 400, msg=q)
+AssertionError: 200 != 400 : limit=0
+
+======================================================================
+FAIL: test_pagination_limit_and_offset (test_edge_cases.EdgeCaseTests.test_pagination_limit_and_offset)
+?limit and ?offset page through results
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/expense_tracker/tests/test_edge_cases.py", line 77, in test_pagination_limit_and_offset
+    self.assertEqual(len(self.client.get("/api/expenses?limit=2").get_json()), 2)
+AssertionError: 5 != 2
+
+----------------------------------------------------------------------
+Ran 51 tests in 2.347s
+
+FAILED (failures=4, errors=1)

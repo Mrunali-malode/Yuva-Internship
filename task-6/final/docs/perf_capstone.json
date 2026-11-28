@@ -1,0 +1,19 @@
+{
+  "rows": 100000,
+  "budget_status_ms_with_covering_index": 0.2,
+  "budget_plan_with": [
+    "SCAN b USING INDEX sqlite_autoindex_budgets_1",
+    "SEARCH e USING COVERING INDEX idx_expenses_cat_date_amt (category=? AND date>? AND date<?) LEFT-JOIN"
+  ],
+  "budget_status_ms_without_covering_index": 28.29,
+  "budget_plan_without": [
+    "SCAN b USING INDEX sqlite_autoindex_budgets_1",
+    "SEARCH e USING INDEX idx_expenses_category (category=?) LEFT-JOIN"
+  ],
+  "title_search_ms_no_index_possible": 114.81,
+  "title_search_with_limit50_ms": 0.07,
+  "api_budget_status_ms": 0.91,
+  "api_export_csv_100k_rows_ms": 300.27,
+  "api_search_limit50_ms": 1.11,
+  "export_csv_size_mb": 4.9
+}

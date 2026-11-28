@@ -1,0 +1,12 @@
+.git
+.github
+venv
+__pycache__
+*.pyc
+instance
+*.sqlite
+tests
+docs
+.env*
+backups
+.deploy

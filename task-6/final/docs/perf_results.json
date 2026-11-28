@@ -1,0 +1,54 @@
+{
+  "10000": {
+    "queries": {
+      "Filter by category": {
+        "with": 1.82,
+        "without": 1.85
+      },
+      "Filter by 1-month date range": {
+        "with": 0.24,
+        "without": 0.66
+      },
+      "Summary by category": {
+        "with": 0.5,
+        "without": 0.49
+      },
+      "Summary by month": {
+        "with": 1.87,
+        "without": 1.85
+      }
+    },
+    "api": {
+      "GET /api/expenses (all rows, no paging)": 29.9,
+      "GET /api/expenses?limit=50": 0.97,
+      "GET /api/expenses?category=Food&limit=50": 1.01,
+      "GET /api/summary": 3.77
+    }
+  },
+  "100000": {
+    "queries": {
+      "Filter by category": {
+        "with": 25.56,
+        "without": 27.69
+      },
+      "Filter by 1-month date range": {
+        "with": 4.49,
+        "without": 7.99
+      },
+      "Summary by category": {
+        "with": 5.73,
+        "without": 5.48
+      },
+      "Summary by month": {
+        "with": 33.25,
+        "without": 21.89
+      }
+    },
+    "api": {
+      "GET /api/expenses (all rows, no paging)": 408.14,
+      "GET /api/expenses?limit=50": 0.84,
+      "GET /api/expenses?category=Food&limit=50": 0.92,
+      "GET /api/summary": 32.17
+    }
+  }
+}

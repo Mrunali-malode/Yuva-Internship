@@ -1,0 +1,10 @@
+__pycache__/
+instance/
+venv/
+*.sqlite
+.env
+.env.staging
+.env.production
+backups/
+.deploy/
+*.log
