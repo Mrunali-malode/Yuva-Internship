@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM and Events Practice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="heading">DOM Practice</h1>
+
+    <p id="message">Click the button to change this text.</p>
+
+    <button id="changeButton">Change Text</button>
+
+    <br><br>
+
+    <input type="text" id="username" placeholder="Enter your name">
+
+    <button id="greetButton">Greet Me</button>
+
+    <p id="greeting"></p>
+
+    <script>
+        // Selecting elements from the DOM
+
+        let heading = document.getElementById("heading");
+        let message = document.getElementById("message");
+
+        // Handling click event
+
+        document.getElementById("changeButton").addEventListener("click", function() {
+            message.textContent = "The text has been changed using JavaScript!";
+            heading.style.color = "blue";
+        });
+
+        // Getting input value
+
+        document.getElementById("greetButton").addEventListener("click", function() {
+            let username = document.getElementById("username").value;
+
+            if (username === "") {
+                document.getElementById("greeting").textContent = "Please enter your name.";
+            } else {
+                document.getElementById("greeting").textContent = "Hello, " + username + "!";
+            }
+        });
+    </script>
+
+</body>
+</html>
